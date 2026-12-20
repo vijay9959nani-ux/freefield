@@ -1,4 +1,5 @@
 const reel = document.getElementById("reel");
+const reelAudio = document.getElementById("reelAudio");
 const rain = document.getElementById("rain");
 const notification = document.getElementById("notification");
 const memory = document.getElementById("memory");
@@ -60,6 +61,9 @@ function reset() {
   messages.forEach((message) => message.classList.remove("show"));
   progressBar.style.width = "0";
   playButton.textContent = "❚❚";
+  reelAudio.pause();
+  reelAudio.currentTime = 0;
+  reelAudio.play().catch(() => {});
   frame = requestAnimationFrame(tick);
 }
 
@@ -98,12 +102,14 @@ playButton.addEventListener("click", () => {
     cancelAnimationFrame(frame);
     reel.classList.add("paused");
     playButton.textContent = "▶";
+    reelAudio.pause();
   } else {
     const elapsed = pausedAt ? pausedAt - startedAt : 0;
     startedAt = performance.now() - elapsed;
     playing = true;
     reel.classList.remove("paused");
     playButton.textContent = "❚❚";
+    reelAudio.play().catch(() => {});
     frame = requestAnimationFrame(tick);
   }
 });
